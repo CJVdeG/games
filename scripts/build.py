@@ -7,6 +7,8 @@ import re
 import shutil
 from tempfile import TemporaryDirectory
 
+from directory_nav import add_directory_link
+
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE_SLOT = '__DIRECTORY_CATALOG__'
 SLUG = re.compile('[a-z0-9]+(?:-[a-z0-9]+)*')
@@ -76,6 +78,9 @@ def publish_project(project, output):
             copy_file(project / name, target / name)
     else:
         return None
+    for html_page in target.rglob('*'):
+        if html_page.is_file() and html_page.suffix.lower() in ('.html', '.htm'):
+            add_directory_link(html_page, 'Games Arcade', 'https://games.chrisdegruijter.com/')
     page = PageInfo()
     page.feed((target / 'index.html').read_text())
     return {'slug': project.name, 'title': card.get('title') or page.title.strip() or project.name,

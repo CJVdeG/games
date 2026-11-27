@@ -2,6 +2,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
+import re
 from pathlib import Path
 from shutil import which
 from threading import Thread
@@ -56,6 +57,24 @@ class DirectoryBrowser(unittest.TestCase):
         sibling = 'games' if host.startswith('experiments.') else 'experiments'
         self.assertTrue(self.page.locator(f'a[href="https://{sibling}.chrisdegruijter.com/"]').first.is_visible())
         self.assertTrue(self.page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
+
+
+    def test_each_project_header_returns_visitors_to_this_directory(self):
+        self.page.set_viewport_size({'width': 320, 'height': 700})
+        for entry in self.entries:
+            with self.subTest(project=entry['slug']):
+                self.page.goto(f"{self.origin}/{entry['slug']}/")
+                home = self.page.locator('header a[href="/"]').and_(
+                    self.page.get_by_role('link', name=re.compile(r'\S'))
+                ).first
+                self.assertTrue(home.is_visible())
+                box = home.bounding_box()
+                self.assertGreaterEqual(box['x'], 0)
+                self.assertLessEqual(box['x'] + box['width'], 320)
+                home.focus()
+                self.page.keyboard.press('Enter')
+                self.page.wait_for_url(self.origin + '/')
+                self.assertTrue(self.page.get_by_role('button', name='random', exact=False).is_visible())
 
 
 if __name__ == '__main__':

@@ -5,7 +5,8 @@ main{width:min(960px,calc(100% - 48px));margin:auto;padding:0 0 28px}
 header,.intro,.brand,.legend,.progress,.console,.lower,.keyhelp,#action{display:flex;align-items:center}
 header,.intro,.console,.lower{justify-content:space-between}
 header{padding:17px 0 15px;border-bottom:1px solid #829c8b55;font-family:var(--mono);font-size:12px;letter-spacing:.12em}
-.brand{gap:7px;font-weight:bold;color:#e8ead7}
+.brand{gap:7px;min-height:32px;font-weight:bold;text-transform:uppercase;text-decoration:none;color:#e8ead7}
+.brand:hover,.brand:focus-visible{text-decoration:underline;text-underline-offset:4px}
 .brand b{font-weight:normal;color:var(--mint)}
 .crest{font-family:serif;font-size:27px;line-height:1;color:var(--brass);margin-right:2px}
 .legend{gap:9px;font-size:11px;color:#b9cfc1}
