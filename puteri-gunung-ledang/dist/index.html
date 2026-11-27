@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102d2b">
+<title>Bridges of Ledang | The Seven Conditions</title>
+<meta name="description" content="Fulfil seven impossible conditions in a one-button folktale game inspired by Puteri Gunung Ledang.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ending.css">
+<script defer src="bridge.js"></script><script defer src="conditions.js"></script><script defer src="checkpoint.js"></script><script defer src="offerings.js"></script><script defer src="scene.js"></script><script defer src="game.js"></script>
+</head>
+<body>
+<main id="game" data-phase="ready" data-stage="0">
+<header>
+<div class="brand"><span class="crest" aria-hidden="true">✦</span> PLAYGROUND <b>ARCADE</b></div>
+<div class="legend"><span class="pixel"></span> A MALAY FOLKTALE</div>
+</header>
+<div id="play-screen">
+<div class="intro"><div class="title-group"><p class="pretitle">Puteri Gunung Ledang</p><h1>Bridges of Ledang<span>.</span></h1></div>
+<div class="progress"><span>Conditions fulfilled</span><b id="tally">0 / 7</b></div></div>
+<div class="cabinet">
+<div class="scene" id="scene" role="img" aria-label="A mountain valley at dusk, with a bridge span waiting above two marked footings.">
+<img src="art/ledang.png" alt="" draggable="false">
+<canvas id="overlay" width="480" height="240" aria-hidden="true"></canvas>
+<div class="location"><span aria-hidden="true">✧</span><b id="place">Gunung Ledang</b></div>
+</div>
+<div class="console">
+<div id="status" role="status" aria-live="polite"><div class="round-line"><span id="round">Condition 1 of 7</span><span id="amount" hidden></span></div><h2 id="headline">The golden bridge</h2><p id="hint">Stop the moving span when both ends line up with the markers.</p></div>
+<button id="action" type="button"><span class="button-art" aria-hidden="true">▶</span><span id="action-label">Start bridge</span></button>
+</div></div>
+<ol id="journey" aria-label="The seven conditions in order"></ol>
+<div class="lower"><details id="story"><summary>The story behind the game</summary>
+<p>In the Malay legend, Puteri Gunung Ledang sets seven impossible conditions when the Sultan of Melaka seeks her hand. Her demands include two bridges, seven trays each of mosquito and kuman hearts, seven jars each of young women’s tears and young areca juice, and a bowl of the prince’s blood. The proposal fails. This game imagines completing the seven offerings and uses a crimson wax seal for the last one.</p>
+<a href="https://dewannegeri.johor.gov.my/wp-content/uploads/2024/11/SOALAN-JAWAPAN-YANG-TIDAK-HABIS-DIJAWAB-PADA-HARI-AHAD-24-NOV-2024.pdf">Read the Johor State Assembly’s account in Malay (PDF)</a>
+</details><span class="keyhelp"><kbd>Space</kbd> or tap the button</span></div>
+</div>
+<section id="ending" hidden aria-labelledby="ending-title">
+  <div class="last-frame">
+    <img id="dawn" width="640" height="300" src="art/ledang-dawn.png" alt="Puteri stands on a ridge above the gold and silver bridges as dawn breaks over Gunung Ledang.">
+    <div class="fireflies" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="epilogue">
+    <p class="epilogue-kicker">Seven conditions fulfilled</p>
+    <h1 id="ending-title" tabindex="-1">Dawn on Gunung Ledang</h1>
+    <p class="last-line">Far below, the gold and silver bridges catch the first light. Puteri draws her shawl around her shoulders. The gifts can wait. This hour on the mountain is hers.</p>
+    <button id="replay" type="button"><span aria-hidden="true">↻</span> Play again</button>
+  </div>
+</section>
+<p id="storage-status" role="status" hidden>Progress lasts for this visit. Browser storage is unavailable.</p>
+</main></body></html>

@@ -1,0 +1,19 @@
+{
+  "name": "cjv-playground-games",
+  "compatibility_date": "2026-11-27",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    {
+      "pattern": "games.chrisdegruijter.com",
+      "custom_domain": true
+    }
+  ],
+  "assets": {
+    "directory": "./.site",
+    "html_handling": "auto-trailing-slash"
+  },
+  "build": {
+    "command": "python3 scripts/build.py && gitleaks dir --no-banner --redact --config \"$HOME/Secrets/KnowledgeVault/security/gitleaks.toml\" .site"
+  }
+}

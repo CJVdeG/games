@@ -1,0 +1,98 @@
+#ending {
+  margin: clamp(16px, 3vw, 32px) auto 0;
+  border: 1px solid #bfa475;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #122e2b;
+  box-shadow: 0 14px 40px #071b1538;
+}
+.last-frame {
+  position: relative;
+  background: #264846;
+  border-bottom: 2px solid #c69b66;
+  overflow: hidden;
+}
+#dawn {
+  width: 100%;
+  height: auto;
+  display: block;
+  image-rendering: pixelated;
+}
+.epilogue {
+  padding: clamp(21px, 3vw, 34px) 18px clamp(23px, 3vw, 34px);
+  background: radial-gradient(ellipse at top, #20483c 0%, #132e29 76%);
+  text-align: center;
+}
+.epilogue-kicker {
+  font: bold clamp(10px, 1.2vw, 12px) var(--mono);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: #f3ce8c;
+}
+.epilogue-kicker::before, .epilogue-kicker::after {
+  content: '';
+  display: inline-block;
+  width: clamp(12px, 5vw, 45px);
+  margin: 0 10px .3em;
+  border-top: 1px solid #bc9e68;
+}
+#ending-title {
+  font-size: clamp(35px, 5.6vw, 70px);
+  letter-spacing: -.055em;
+  margin: 7px 0 11px;
+  text-wrap: balance;
+  outline: none;
+}
+.last-line {
+  max-width: 55ch;
+  margin: auto;
+  color: #d5ded1;
+  font: 16px/1.65 Georgia, serif;
+  text-wrap: pretty;
+}
+#replay {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 9px 24px;
+  margin-top: 19px;
+  border: 1px solid #f2cf92;
+  border-bottom: 3px solid #aa8152;
+  border-radius: 4px;
+  color: #21372d;
+  background: #f1d296;
+  font: bold 15px "DejaVu Sans", sans-serif;
+  cursor: pointer;
+}
+#replay span { font-size: 20px; }
+#replay:hover { background: #ffe2a8; }
+.fireflies { position: absolute; inset: 0; pointer-events: none; }
+.fireflies i {
+  position: absolute;
+  top: 79%; left: 18%;
+  width: 3px; height: 3px;
+  background: #fff3ac;
+  box-shadow: 0 0 5px #ffe39b;
+}
+.fireflies i:nth-child(2) { top: 66%; left: 32%; animation-delay: -2s; }
+.fireflies i:nth-child(3) { top: 82%; left: 36%; animation-delay: -.8s; }
+.fireflies i:nth-child(4) { top: 74%; left: 51%; animation-delay: -3.4s; }
+.fireflies i:nth-child(5) { top: 58%; left: 48%; animation-delay: -1.4s; }
+.fireflies i:nth-child(6) { top: 88%; left: 69%; animation-delay: -2.4s; }
+.fireflies i:nth-child(7) { top: 75%; left: 86%; animation-delay: -3.7s; }
+@media (prefers-reduced-motion: no-preference) {
+  #ending:not([hidden]) { animation: dawn-reveal .65s ease-out both; }
+  .fireflies i { animation: dawn-lights 4.2s ease-in-out infinite alternate; }
+}
+@keyframes dawn-reveal { from {opacity: 0;} to {opacity: 1;} }
+@keyframes dawn-lights {
+  0%, 95%, 100% { opacity: 0; }
+  45% { opacity: .9; }
+  100% { transform: translate(5px, -9px); }
+}
+@media (max-width: 650px) {
+  .last-line { font-size: 15px; }
+  .fireflies i { width: 2px; height: 2px; }
+}

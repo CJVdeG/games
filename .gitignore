@@ -1,0 +1,4 @@
+/.site/
+/.build-*/
+/.wrangler/
+__pycache__/
